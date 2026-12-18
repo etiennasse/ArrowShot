@@ -1,0 +1,23 @@
+# Maintainer: etiennasse
+pkgname=gnome-shell-extension-arrowshot
+_uuid=arrowshot@etiennasse.com
+pkgver=1.1.1
+pkgrel=1
+pkgdesc="Flameshot-style screenshot capture and annotation for GNOME Shell"
+arch=('any')
+url="https://github.com/etiennasse/ArrowShot"
+license=('MIT')
+depends=('gnome-shell')
+makedepends=('glib2')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('6a71bd6a8becade600dca5418d9acbdbc6b3bd73b73d206254798ee9768e5d30')
+
+package() {
+  cd "ArrowShot-$pkgver"
+  local dest="$pkgdir/usr/share/gnome-shell/extensions/$_uuid"
+  install -Dm644 extension.js prefs.js metadata.json -t "$dest"
+  install -Dm644 icons/*.svg -t "$dest/icons"
+  install -Dm644 schemas/*.gschema.xml -t "$dest/schemas"
+  glib-compile-schemas "$dest/schemas"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+}
