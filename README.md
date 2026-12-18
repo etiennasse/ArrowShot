@@ -1,5 +1,7 @@
 # ArrowShot
 
+![ArrowShot demo: select a region, annotate it, copy or save](docs/demo.gif)
+
 > Capture a screen region, annotate it — arrows, shapes, text, number stamps,
 > blur/pixelate — then copy or save. Natively on **GNOME Wayland**, where
 > Flameshot's interactive mode no longer works.
@@ -7,7 +9,7 @@
 ArrowShot is a GNOME Shell extension that brings a Flameshot-style
 capture-and-annotate workflow to modern GNOME.
 
-[Kooha-2026-07-15-10-30-21.webm](https://github.com/user-attachments/assets/e8094613-45e9-48c9-9399-e4fc554a9f19)
+[Full-speed video](https://github.com/user-attachments/assets/e8094613-45e9-48c9-9399-e4fc554a9f19)
 
 
 **Why an extension?** On Wayland, ordinary apps can't grab the screen or paint a
@@ -109,6 +111,8 @@ Watch for errors: `journalctl --user -f -o cat /usr/bin/gnome-shell | grep -iE '
 - `prefs.js` — libadwaita preferences.
 - `schemas/` — GSettings schema (`glib-compile-schemas` after edits).
 - `icons/` — toolbar SVGs.
+- `docs/` — README demo and the repo's social preview image.
+- `packaging/aur/` — Arch Linux `PKGBUILD`.
 
 ## License
 
