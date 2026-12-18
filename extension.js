@@ -1392,13 +1392,20 @@ class CaptureSession {
                     } catch (e) {}
                     stageId = 0;
                 }
+                if (this._redrawTimeoutId) {
+                    GLib.source_remove(this._redrawTimeoutId);
+                    this._redrawTimeoutId = 0;
+                }
+                this._redrawFinish = null;
                 resolve();
             };
+            this._redrawFinish = finish;
             try {
                 stageId = global.stage.connect('after-paint', () => finish());
                 global.stage.queue_redraw();
             } catch (e) {}
-            GLib.timeout_add(GLib.PRIORITY_DEFAULT, 50, () => {
+            this._redrawTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 50, () => {
+                this._redrawTimeoutId = 0;
                 finish();
                 return GLib.SOURCE_REMOVE;
             });
@@ -1424,6 +1431,8 @@ class CaptureSession {
             this._toolbar.hide();
         this._setCursor('DEFAULT');
         await this._waitForRedraw();
+        if (this._teardownDone)
+            return;
 
         const stream = Gio.MemoryOutputStream.new_resizable();
         await this._shooter.screenshot_area(r.x, r.y, r.w, r.h, stream);
@@ -1487,6 +1496,7 @@ class CaptureSession {
         }
         this._setCursor('DEFAULT');
         this._hideTooltip();
+        this._redrawFinish?.();
 
         if (this._grab) {
             Main.popModal(this._grab);
